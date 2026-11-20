@@ -1,0 +1,16 @@
+name : Exercice 1
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  job_ex1:
+    runs-on: ubuntu-latest
+
+    steps:
+    - run: echo "je teste l'exercice 1"
