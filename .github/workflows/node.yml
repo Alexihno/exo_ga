@@ -5,13 +5,19 @@ on:
 
 jobs:
   installation:
-    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        version_ubuntu: [22, 24]
+        version_node: [18, 20, 22]
+
+    runs-on: ubuntu-${{ matrix.version_ubuntu }}.04
 
     steps:
-      - name: Installer Node.js 18
+      - name: Installer Node.js
         uses: actions/setup-node@v6.1.0
         with:
-          node-version: '18'
+          node-version: ${{ matrix.version_node }}
 
       - name: Afficher la version de Node.js
         run: node --version
